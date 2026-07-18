@@ -1,0 +1,26 @@
+[
+  {
+    "id": "svc-needlepoint",
+    "craft": "needlepoint",
+    "title": "Needlepoint on Zweigart Canvas",
+    "description": "This is the core of DABS Co.'s work: hand-painted needlepoint designs produced on genuine Zweigart canvas — mono, interlock, and deluxe weaves — for needlepoint companies, kit publishers, and independent designers based abroad. We work from your artwork, a licensed design, or an original concept we develop with you, then hand-paint it directly onto canvas at the mesh count your production run requires. Because these commissions are typically bulk orders destined for international shipping, we ask for full project scope before quoting.",
+    "highlights": ["13ct – 18ct mesh", "Mono & interlock canvas", "Hand-painted, not printed", "Wholesale & bulk runs", "International shipping"],
+    "turnaround": "3–6 weeks depending on run size"
+  },
+  {
+    "id": "svc-tokens",
+    "craft": "tokens",
+    "title": "Crochet Tokens",
+    "description": "Small crocheted keepsakes made for the giveaways table — sized to sit in a palm, priced to order in bulk, and designed around your event's motif and colors. These are made for real dates: weddings, debuts, birthdays, christenings, anniversaries, and company events. Because they're produced by hand in batches, we ask for your event date and headcount as early as possible so we can confirm we have room on the calendar.",
+    "highlights": ["Weddings & debuts", "Birthdays & christenings", "Bulk giveaway orders", "Custom colors & motifs", "Baguio City & nearby only"],
+    "turnaround": "2–3 weeks"
+  },
+  {
+    "id": "svc-portraiture",
+    "craft": "portraiture",
+    "title": "Portraiture",
+    "description": "Hand-rendered portraits in the medium that fits the occasion — graphite and charcoal for a quiet keepsake, watercolor for something soft and giftable, acrylic or oil for a portrait meant to hang. We take single subjects, couples, families, and pets. Reference photos are required; the clearer the photo, the closer the likeness. This service is offered locally in Baguio City only, with studio pickup or local delivery.",
+    "highlights": ["Charcoal & graphite", "Watercolor", "Acrylic & oil painting", "Single, group, or pet portraits", "Baguio City pickup / delivery"],
+    "turnaround": "10 days – 2 weeks"
+  }
+]

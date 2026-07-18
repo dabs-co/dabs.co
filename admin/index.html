@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — DABS Co. Admin</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="../images/logo.png" alt="DABS Co." />
+      <span>Studio Admin</span>
+    </div>
+    <nav>
+      <button data-tab="overview" class="active">Overview</button>
+      <button data-tab="commissions">Commissions <span class="count" id="count-commissions">0</span></button>
+      <button data-tab="messages">Messages <span class="count" id="count-messages">0</span></button>
+      <button data-tab="products">Commission Packages</button>
+      <button data-tab="gallery">Gallery</button>
+      <button data-tab="services">Services Copy</button>
+    </nav>
+    <div class="logout">
+      <button id="logout-btn">Log Out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab-panel">
+      <header class="page-head">
+        <div><h1>Overview</h1><p>A quick snapshot of studio activity.</p></div>
+      </header>
+      <div class="stat-grid">
+        <div class="stat-card"><strong id="stat-total-commissions">–</strong><span>Total commissions</span></div>
+        <div class="stat-card"><strong id="stat-new-commissions">–</strong><span>New / unreviewed</span></div>
+        <div class="stat-card"><strong id="stat-messages">–</strong><span>Contact messages</span></div>
+        <div class="stat-card"><strong id="stat-products">–</strong><span>Active packages</span></div>
+      </div>
+      <div class="panel">
+        <h2>Storage status</h2>
+        <p class="panel-sub" id="storage-status">Checking…</p>
+        <p style="font-size:13px;color:var(--ink-soft);">Commissions, messages, and everything you edit here are stored either in Vercel KV (persists in production) or in local JSON files (local development only). See the README if you haven't connected a KV store yet.</p>
+      </div>
+    </section>
+
+    <!-- COMMISSIONS -->
+    <section id="tab-commissions" class="tab-panel hidden">
+      <header class="page-head">
+        <div><h1>Commission Requests</h1><p>Everything submitted through the commission form, newest first.</p></div>
+      </header>
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Reference</th><th>Client</th><th>Craft</th><th>Received</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="commissions-tbody">
+              <tr class="empty-row"><td colspan="6">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section id="tab-messages" class="tab-panel hidden">
+      <header class="page-head">
+        <div><h1>Contact Messages</h1><p>General inquiries submitted through the contact form.</p></div>
+      </header>
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>From</th><th>Subject</th><th>Message</th><th>Received</th><th></th></tr>
+            </thead>
+            <tbody id="messages-tbody">
+              <tr class="empty-row"><td colspan="5">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS / COMMISSION PACKAGES -->
+    <section id="tab-products" class="tab-panel hidden">
+      <header class="page-head">
+        <div><h1>Commission Packages</h1><p>The offerings customers browse and request on the Commission page.</p></div>
+        <button class="btn btn-primary btn-sm" id="add-product-btn">+ Add Package</button>
+      </header>
+      <div class="content-grid" id="products-grid">
+        <p style="color:var(--ink-soft);">Loading…</p>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="tab-gallery" class="tab-panel hidden">
+      <header class="page-head">
+        <div><h1>Gallery</h1><p>Work samples shown on the public Gallery page.</p></div>
+        <button class="btn btn-primary btn-sm" id="add-gallery-btn">+ Add Gallery Item</button>
+      </header>
+      <div class="content-grid" id="gallery-grid">
+        <p style="color:var(--ink-soft);">Loading…</p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="tab-services" class="tab-panel hidden">
+      <header class="page-head">
+        <div><h1>Services Copy</h1><p>The three craft explanations shown on the Services page.</p></div>
+      </header>
+      <div class="content-grid" id="services-grid">
+        <p style="color:var(--ink-soft);">Loading…</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Generic modal used for all add/edit forms -->
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal">
+    <h3 id="modal-title">Edit</h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" id="modal-cancel">Cancel</button>
+      <button class="btn btn-primary btn-sm" id="modal-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/admin-auth.js"></script>
+<script src="js/admin-app.js"></script>
+</body>
+</html>

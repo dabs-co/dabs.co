@@ -1,0 +1,7 @@
+[
+  { "id": "prod-np-sample", "craft": "needlepoint", "name": "Needlepoint Sample Run", "summary": "A small hand-painted sample batch on your chosen Zweigart mesh — the usual first step before a bulk order.", "priceFrom": 1500, "currency": "PHP", "turnaround": "3 weeks", "image": "", "active": true, "sortOrder": 0 },
+  { "id": "prod-np-bulk", "craft": "needlepoint", "name": "Needlepoint Bulk Production Run", "summary": "Full production run for kit publishers and needlepoint companies, priced per canvas at volume.", "priceFrom": 900, "currency": "PHP", "turnaround": "5–6 weeks", "image": "", "active": true, "sortOrder": 1 },
+  { "id": "prod-tokens-set", "craft": "tokens", "name": "Crochet Token Set (per 50 pcs)", "summary": "Hand-crocheted favors sized and colored to your event's motif — weddings, debuts, birthdays, and more.", "priceFrom": 3500, "currency": "PHP", "turnaround": "2–3 weeks", "image": "", "active": true, "sortOrder": 2 },
+  { "id": "prod-portrait-charcoal", "craft": "portraiture", "name": "Charcoal Portrait", "summary": "Single-subject charcoal portrait on archival paper, from a clear reference photo.", "priceFrom": 2000, "currency": "PHP", "turnaround": "10 days", "image": "", "active": true, "sortOrder": 3 },
+  { "id": "prod-portrait-acrylic", "craft": "portraiture", "name": "Acrylic / Oil Portrait", "summary": "Painted portrait meant to hang — single subjects, couples, families, or pets.", "priceFrom": 4500, "currency": "PHP", "turnaround": "2 weeks", "image": "", "active": true, "sortOrder": 4 }
+]

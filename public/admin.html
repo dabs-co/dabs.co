@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio Dashboard — DABS Co.</title>
+<link rel="stylesheet" href="css/style.css" />
+<meta name="robots" content="noindex, nofollow" />
+<style>
+  .admin-wrap{ padding: 90px 0 100px; }
+  .key-gate{ max-width: 420px; margin: 60px auto; }
+  table{ width:100%; border-collapse: collapse; font-size: 13.5px; background: var(--canvas-2); }
+  th, td{ text-align:left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th{ font-family: var(--font-mono); font-size: 11px; text-transform:uppercase; letter-spacing:.05em; color: var(--ink-soft); background: var(--mist-2); }
+  .status-select{ font-family: var(--font-mono); font-size: 12px; padding: 6px 8px; }
+  .table-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius: var(--radius); }
+  .empty-state{ text-align:center; padding: 60px 20px; color: var(--ink-soft); }
+  .refresh-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 13L13 4L22 13L13 22L4 13Z" stroke="#A8442C" stroke-width="1.6"/>
+        <path d="M13 4V22M4 13H22" stroke="#1F3B2C" stroke-width="1.2"/>
+      </svg>
+      <span>DABS CO.<small>Studio Dashboard</small></span>
+    </a>
+    <ul class="nav-links" style="position:static;transform:none;flex-direction:row;padding:0;border:none;">
+      <li><a href="index.html">← Back to Site</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="admin-wrap">
+  <div class="container">
+
+    <div id="gate" class="key-gate form-card">
+      <h3>Studio access</h3>
+      <p class="hint" style="margin-bottom:16px;">Enter the studio admin key to view incoming commission requests.</p>
+      <div class="form-group full">
+        <label>Admin key</label>
+        <input type="text" id="admin-key-input" placeholder="Default: baguio-studio">
+      </div>
+      <button class="btn btn-primary btn-block" id="unlock-btn">View Requests</button>
+      <p class="hint" style="margin-top:14px;">Set your own key via the <code>DABS_ADMIN_KEY</code> environment variable when running the server.</p>
+    </div>
+
+    <div id="dashboard" hidden>
+      <div class="section-head">
+        <p class="eyebrow">Studio dashboard</p>
+        <h2>Commission requests</h2>
+      </div>
+      <div class="refresh-row">
+        <div class="filter-bar" style="margin:0;">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="needlepoint">Needlepoint</button>
+          <button class="filter-btn" data-filter="tokens">Tokens</button>
+          <button class="filter-btn" data-filter="portraiture">Portraiture</button>
+        </div>
+        <button class="btn btn-outline" id="refresh-btn">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table id="commission-table">
+          <thead>
+            <tr>
+              <th>Reference</th><th>Received</th><th>Client</th><th>Craft</th><th>Contact</th><th>Notes</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="commission-tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="empty-state" hidden>No commission requests yet. New submissions from the commission form will appear here.</div>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

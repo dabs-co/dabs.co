@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Login — DABS Co.</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <img src="../images/logo.png" alt="DABS Co. logo" />
+      <h1 style="font-size:1.3rem;">Studio Dashboard</h1>
+      <p class="sub">Sign in to manage commissions, messages, and site content.</p>
+
+      <div id="error" class="error-msg hidden"></div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="password">Admin password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Log In</button>
+      </form>
+
+      <p class="hint">This dashboard is separate from the public DABS Co. site. Access is restricted to the studio's admin password, set as an environment variable on the server.</p>
+    </div>
+  </div>
+
+  <script src="js/admin-auth.js"></script>
+  <script>
+    (async function () {
+      // If already logged in, skip straight to the dashboard.
+      const authed = await DabsAuth.checkSession();
+      if (authed) window.location.href = 'index.html';
+    })();
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const errorBox = document.getElementById('error');
+      errorBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+
+      const password = document.getElementById('password').value;
+      try {
+        await DabsAuth.login(password);
+        window.location.href = 'index.html';
+      } catch (err) {
+        errorBox.textContent = err.message || 'Login failed.';
+        errorBox.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Log In';
+      }
+    });
+  </script>
+</body>
+</html>
